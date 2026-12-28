@@ -2296,6 +2296,35 @@ print('v0.3 selection',len(han),'new',len(han)-len(base134),'unresolved prioriti
 assert len(han)==500, len(han)
 assert all(han[k]==v for k,v in base134.items())
 
+# v0.4: preserve the original 500 designs, then extend the repertoire.
+# New individual skeletons and component recipes for frequently encountered words.
+component.update({
+    '替':'26,10 24,41 11,48|14,20 43,20|12,33 45,33|27,34 43,48|69,10 67,41 54,48|55,20 84,20|53,33 88,33|69,34 87,48|27,56 74,56 74,90 27,90 27,56|27,72 74,72',
+    '避':'13,16 22,24|10,43 24,43 24,65 15,81|25,65 41,80 65,88 93,87|33,13 54,13 54,31 33,31|33,13 33,40 28,52|39,38 56,38 56,56 39,56 39,38|74,10 79,18|62,23 91,23|63,33 69,43|87,31 81,43|61,46 93,46|76,46 76,76|61,61 92,61',
+    '框':'17,12 17,92|6,35 32,35|17,40 6,64|18,43 31,59|91,17 40,17 40,86 91,86|48,32 82,32|49,51 80,51|47,71 84,71|65,33 65,71',
+    '暂':'12,18 42,18|18,8 11,36 45,36|12,48 45,44|30,16 30,58|87,13 54,20 54,45 47,58|55,36 91,35|75,35 75,58|27,65 75,65 75,92 27,92 27,65|28,78 74,78',
+    '范':'12,20 87,20|34,9 34,30|67,9 67,29|15,42 23,49|8,61 17,65|13,89 27,74|43,44 83,44 83,65 75,68|43,44 43,80 48,89 75,89 88,84',
+    '域':'19,12 19,87|6,37 34,37|7,75 33,69|38,28 91,28|44,40 66,40 66,57 44,57 44,40|40,72 68,66|74,10 75,47 81,75 91,89|88,45 73,72 62,85|85,13 93,20',
+    '测':'12,18 20,25|8,42 16,49|10,87 23,69|36,17 65,17 65,61|36,17 36,62|50,30 50,65 39,84|52,66 66,82|75,30 75,66|89,12 89,85 82,91',
+    '码':'8,20 43,20|26,20 12,45|19,44 41,44 41,77 19,77 19,44|51,16 86,16 81,53|59,22 54,56 89,56 86,83 79,91|50,72 78,72',
+    '乱':'12,23 47,13|30,20 30,51|8,39 49,39|15,53 44,53 44,78 15,78 15,53|62,11 62,73 69,86 86,86 91,76',
+    '换':'17,10 17,84 10,90|5,34 31,34|5,63 31,53|59,10 45,31|51,21 78,21 68,34|41,35 87,35 87,60|41,35 41,60|40,60 91,60|63,34 63,63 52,80 36,91|64,64 78,81 92,91',
+    '截':'34,10 34,37|13,23 49,23|8,39 89,39|67,10 68,48 78,77 91,89|87,52 74,75 58,91|82,12 91,20|27,47 15,65|24,55 24,90|43,48 49,55|30,59 57,59|31,70 55,70|31,80 55,80|43,59 43,90|30,90 58,90',
+})
+# Preserve existing skeletons even when a character has a new component recipe.
+han500=dict(han)
+more_priority="""把部替换先匹配素尽避航框暂变范围效步缩域测码乱截
+远旧轻重噢咪啵呵咔咋呜哼呼喊叫唱吹咬嗨咳疼痛累困疯礼貌抹拿铁糖豆浆谁只者才终突每次完失败通反方式操使验效果善决处检测择推荐建议讨虑兴伤语担张松幸柔漂亮趣神奇步未间空由划执惯角世故言细节话互申帮助另各京兄音青食血官宁买卖谷客并足省志忘忙忍份住似便信借佳例列倒假侧偷像健众公私秋种秒积科称尔秀季委春夏冬凉冻冲准况净饼饱饿舌花草菜药英若监林森板机材村模根桌椅树极相箱笔第笑策篮籍精糕粒断运连首追退适速边达迟造述遇逃遍篇院余际队阳阴陈随阶介限降防邻邮郁把拉拍换掉教救政敢耳散攻读让讲许射诗词访诚谈炎识讯误谋某警敬句负资费贵员勾货贷顺顾顶怕性怪怀惜惊恨恰恼凶悄悔店慎慌急您忽恩国园团围圈卷固圆囤紫此线纸充绝纪纷练织绿绍维缓缩络综宗洗深沙淡泡池河湖胡洋汁汗汤汉江混涨落浅渐洁汽票浮湿显源滚泪游熟享照灯烧烤炸炒烟炉烘煮煎煲焦熬景晴暗暖晒胖脸腰姐婚姓始妙娃姨娘妇娱苗猪狐独狼猴表差着税租稀留画创仓刻剑朝武歌群君举党尝掌床底座坐庆康廊郎房扇肩屏层屋展居属向闹闪闻闷闯闲阅闸阔朗崩岛岗岁峰岩岸厂干端童竟章竞辨辩键针错锁钩配款士示祭藏球珠珍玲环玻璃离班段备条型刑曾城堆境均匀培墨封寻尊将办劝劲劳勇勤勉技护指挂握拾投折搭播番抢挤齐挑扫招描控挥军摇截套填硬破碗碰硕础矿兼筹寿奉券泰联职聘声聪雪霞雷震露路跳跑跟跨夸踩距趟超越趋翻翅翔翼异田靠靓静酷酸酱醉唯嘴响味吐吵波哄奥米咕咚麻参形彩影压厚厅厌初被裤裙衫袜补社祖祈穿窗密宣审富寒室宽骑驶驾驻驱饺餐舍往待徒德微街彻切径彼恋悉宠熊燕责乌咯吓啰罗噗哆嗷贪穷售集雇罢署罩罚著戳器哭迁弹隐授仍却既即仿扩构架启拟拆卸止剩乘核疑龄齿虚虎背坏损强弱辅轮寝缝逢鞋帖瘦病聊华释丰贯壮诸萌奖专及丁山川木火土王玉车手立门户尺羽乡之末羊毛鸟鱼虫牙身几欠皮云雨甲巴古石占共而且曲儿丙两卜央夫太犬亦矢升井兰光母父亡良令予矛皿爪争免象民氏头半产飞刃壬侯吏歹禾斗乃甘兮牙束术兆卞卵屯衣丸瓜至尹臣朱夹亏巨乎与龙舟甚严
+"""
+for k in ''.join(more_priority.split()) + ''.join(priority.split()):
+    if len(han)>=1000: break
+    if k in han or not ('\u4e00' <= k <= '\u9fff'): continue
+    try: han[k]=construct(k)
+    except (KeyError,ValueError): pass
+assert len(han)==1000, len(han)
+assert all(han[k]==v for k,v in han500.items())
+print('v0.4 selection:',len(han),'Han characters; original 500 skeletons preserved')
+
 latin={
 'A':'12,89 49,14 85,89|27,60 72,60','B':'19,88 19,14 54,14 72,25 73,39 59,49 19,49|59,49 78,61 77,77 61,88 19,88','C':'82,25 67,15 43,15 24,30 16,52 23,75 43,88 66,88 81,77','D':'19,89 19,14 48,14 71,26 82,51 73,76 50,89 19,89','E':'81,14 20,14 20,89 82,89|20,50 69,50','F':'81,14 20,14 20,89|20,50 69,50','G':'82,25 67,15 43,15 24,30 16,52 23,75 43,88 70,87 82,75 82,55 57,55','H':'18,14 18,89|81,14 81,89|19,50 80,50','I':'26,14 74,14|50,14 50,89|26,89 74,89','J':'36,14 80,14 80,68 70,86 47,89 30,78','K':'19,14 19,89|80,14 19,62|41,45 83,89','L':'19,14 19,89 83,89','M':'14,89 14,14 50,65 86,14 86,89','N':'17,89 17,14 83,89 83,14','O':'50,14 28,19 15,39 15,64 29,82 50,89 71,82 85,64 85,39 71,19 50,14','P':'19,89 19,14 56,14 76,26 76,44 58,55 19,55','Q':'50,14 28,19 15,39 15,64 29,82 50,89 71,82 85,64 85,39 71,19 50,14|57,67 88,93','R':'19,89 19,14 56,14 76,26 76,44 58,53 19,53|49,53 83,89','S':'82,25 67,15 42,15 23,28 24,42 46,51 69,58 80,71 69,85 43,89 21,78','T':'11,14 89,14|50,14 50,89','U':'17,14 17,65 28,83 50,89 72,83 83,65 83,14','V':'13,14 50,89 87,14','W':'9,14 29,89 50,47 71,89 91,14','X':'15,14 85,89|85,14 15,89','Y':'13,14 50,52 87,14|50,52 50,89','Z':'16,14 85,14 15,89 85,89',
 '0':'50,14 30,19 19,43 19,66 32,85 50,89 68,85 81,66 81,43 70,19 50,14','1':'33,29 51,14 51,89|30,89 72,89','2':'20,29 37,15 61,15 78,29 75,45 19,89 82,89','3':'21,24 39,14 65,16 77,32 66,48 49,50 67,52 80,67 72,83 49,89 21,79','4':'65,14 17,62 84,62|65,14 65,89','5':'78,14 26,14 22,49 44,42 66,47 80,62 75,80 57,89 30,85 18,76','6':'77,22 61,14 40,18 23,39 19,67 32,84 51,89 72,80 81,64 71,49 49,45 22,55','7':'17,14 83,14 46,89','8':'50,14 29,20 23,34 33,48 66,56 79,71 70,84 50,89 30,84 21,71 34,56 67,48 77,34 71,20 50,14','9':'78,48 51,54 31,48 19,34 27,20 49,14 69,20 81,38 77,65 63,82 42,89 22,81',
@@ -2356,27 +2385,43 @@ def outline(points, width, seed):
     return left+cap(pp[-1],pp[-2],width*.4,math.pi/2)+right[::-1]+cap(pp[0],pp[1],width*.4,math.pi/2)
 def make_glyph(s, char, latinflag=False):
     p=TTGlyphPen(None)
-    if not s:return p.glyph()
-    for idx,st in enumerate(s.split('|')):
-        poly=outline(pts(st), 4.1 if latinflag else 3.9, ord(char)*19+idx)
-        conv=lambda xy:(round(xy[0]*8+70),round(820-xy[1]*8))
+    if not s:return p.glyph(), 300
+    strokes=[pts(st) for st in s.split('|')]
+    is_ascii=ord(char)<128
+    is_han='\u4e00'<=char<='\u9fff'
+    width=max(4.7,6.8-max(0,len(strokes)-6)*.14) if is_han else 6.2
+    # A near full-em Han writing box; Latin letters use proportional advances.
+    sx=10.15 if not is_ascii else 8.6
+    sy=10.1
+    minx=min(x for stroke in strokes for x,y in stroke)
+    maxx=max(x for stroke in strokes for x,y in stroke)
+    if is_ascii:
+        advance=max(270,round((maxx-minx)*sx+146))
+        dx=(advance-(maxx-minx)*sx)/2-minx*sx
+    else:
+        advance=1000
+        dx=500-50*sx
+    for idx,stroke in enumerate(strokes):
+        poly=outline(stroke, width, ord(char)*19+idx)
+        if not poly:continue
+        conv=lambda xy:(round(xy[0]*sx+dx),round(902-xy[1]*sy))
         p.moveTo(conv(poly[0]))
         for v in poly[1:]:p.lineTo(conv(v))
         p.closePath()
-    return p.glyph()
+    return p.glyph(),advance
 out=Path(__file__).parent
 data={**han,**latin,' ':''}
 glyphs={'.notdef':TTGlyphPen(None).glyph()}
 cmap={};metrics={'.notdef':(900,0)}
 for c,s in data.items():
-    name='uni%04X'%ord(c);g=make_glyph(s,c,c in latin)
+    name='uni%04X'%ord(c);g,advance=make_glyph(s,c,c in latin)
     glyphs[name]=g;cmap[ord(c)]=name
-    metrics[name]=(450 if c==' ' else 900, min((pt[0] for pt in g.coordinates),default=0) if hasattr(g,'coordinates') else 0)
+    metrics[name]=(300 if c==' ' else advance, min((pt[0] for pt in g.coordinates),default=0) if hasattr(g,'coordinates') else 0)
 fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(list(glyphs));fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs);fb.setupHorizontalMetrics(metrics)
-fb.setupHorizontalHeader(ascent=880,descent=-120)
-fb.setupNameTable({'familyName':'Manson Font','styleName':'Regular','uniqueFontIdentifier':'MansonFont-0.3','fullName':'Manson Font Regular','psName':'MansonFont','version':'Version 0.3'})
-fb.setupOS2(sTypoAscender=880,sTypoDescender=-120,usWinAscent=900,usWinDescent=140)
+fb.setupHorizontalHeader(ascent=900,descent=-270)
+fb.setupNameTable({'familyName':'Manson Font','styleName':'Regular','uniqueFontIdentifier':'MansonFont-0.4','fullName':'Manson Font Regular','psName':'MansonFont','version':'Version 0.4'})
+fb.setupOS2(sTypoAscender=900,sTypoDescender=-270,usWinAscent=960,usWinDescent=300,usWeightClass=400)
 fb.setupPost();fb.setupMaxp()
 for id, value in [(1,'满笺体'),(2,'常规'),(4,'满笺体 常规')]: fb.font['name'].setName(value,id,3,1,0x804)
 ttf=out/'manson-font.ttf';fb.save(ttf)
@@ -2385,7 +2430,7 @@ b64=base64.b64encode(ttf.read_bytes()).decode()
 spec='你好，欢迎使用满笺体。\n今天也要开心。\n我们继续更新自己的字体。'
 page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>满笺体 · 试字</title><style>
 @font-face{font-family:Manjian;src:url(data:font/ttf;base64,FONTDATA) format('truetype');font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#303d32;font:15px system-ui,sans-serif;padding:24px}main{max-width:780px;margin:auto}h1{font:32px Manjian,serif;margin:12px 0 6px}.meta{color:#756f62;font-size:13px}textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #cfc7b4;border-radius:10px;background:#fffdf6;color:#303d32;padding:20px;font:36px/1.65 Manjian,serif;outline:none}label{display:flex;gap:10px;align-items:center;margin:20px 0 10px}input{accent-color:#566c5d}#glyphs{font:28px/1.8 Manjian,serif;letter-spacing:5px;overflow-wrap:anywhere}button{border:0;border-radius:20px;background:#465e50;color:#fff;padding:9px 17px;cursor:pointer}a{color:#465e50}small{color:#756f62}hr{border:0;border-top:1px solid #ddd4c2;margin:24px 0}</style><main><h1>满笺体</h1><div class="meta">Manson Font · Version 0.3</div><label>字号 <input id="sz" type="range" min="18" max="80" value="36"><span id="v">36</span></label><textarea id="t" spellcheck="false">SPEC</textarea><p id="status" class="meta"></p><button id="reset">恢复试字</button> <a download="满笺体-0.3.ttf" href="data:font/ttf;base64,FONTDATA">下载字体</a><hr><h2>已收录字形</h2><div id="glyphs">GLYPHS</div><small>未收录的字符将显示为设备默认字体。</small></main><script>const s=document.querySelector('#sz'),t=document.querySelector('#t'),v=document.querySelector('#v'),status=document.querySelector('#status'),supported=new Set(SUPPORTED);function update(){const m=[...new Set([...t.value].filter(c=>!supported.has(c)&&!(/\\s/.test(c))))];status.textContent=m.length?'尚未收录：'+m.join(' '):'当前全部字符已收录';}s.oninput=()=>{t.style.fontSize=s.value+'px';v.textContent=s.value};t.oninput=update;document.querySelector('#reset').onclick=()=>{t.value=INITIAL;update()};update();</script></html>'''
+*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#303d32;font:15px system-ui,sans-serif;padding:24px}main{max-width:780px;margin:auto}h1{font:32px Manjian,serif;margin:12px 0 6px}.meta{color:#756f62;font-size:13px}textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #cfc7b4;border-radius:10px;background:#fffdf6;color:#303d32;padding:20px;font:36px/1.65 Manjian,serif;outline:none}label{display:flex;gap:10px;align-items:center;margin:20px 0 10px}input{accent-color:#566c5d}#glyphs{font:28px/1.8 Manjian,serif;letter-spacing:5px;overflow-wrap:anywhere}button{border:0;border-radius:20px;background:#465e50;color:#fff;padding:9px 17px;cursor:pointer}a{color:#465e50}small{color:#756f62}hr{border:0;border-top:1px solid #ddd4c2;margin:24px 0}</style><main><h1>满笺体</h1><div class="meta">Manson Font · Version 0.4</div><label>字号 <input id="sz" type="range" min="18" max="80" value="36"><span id="v">36</span></label><textarea id="t" spellcheck="false">SPEC</textarea><p id="status" class="meta"></p><button id="reset">恢复试字</button> <a download="满笺体-0.4.ttf" href="manson-font.ttf">下载字体</a><hr><h2>已收录字形</h2><div id="glyphs">GLYPHS</div><small>未收录的字符将显示为设备默认字体。</small></main><script>const s=document.querySelector('#sz'),t=document.querySelector('#t'),v=document.querySelector('#v'),status=document.querySelector('#status'),supported=new Set(SUPPORTED);function update(){const m=[...new Set([...t.value].filter(c=>!supported.has(c)&&!(/\\s/.test(c))))];status.textContent=m.length?'尚未收录：'+m.join(' '):'当前全部字符已收录';}s.oninput=()=>{t.style.fontSize=s.value+'px';v.textContent=s.value};t.oninput=update;document.querySelector('#reset').onclick=()=>{t.value=INITIAL;update()};update();</script></html>'''
 page=page.replace('FONTDATA',b64).replace('SPEC',html.escape(spec)).replace('GLYPHS',html.escape(''.join(data))).replace('SUPPORTED',json.dumps(list(data),ensure_ascii=False)).replace('INITIAL',json.dumps(spec,ensure_ascii=False))
 (out/'preview.html').write_text(page,encoding='utf8')
 print('汉字',len(han),'字符',len(data),'font',ttf.stat().st_size)

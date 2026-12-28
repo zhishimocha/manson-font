@@ -1,0 +1,18 @@
+/* Manson Font · 满笺体 | v0.4 */
+@font-face {
+    font-family: "MansonFont";
+    src: url("https://raw.githubusercontent.com/zhishimocha/manson-font/main/manson-font.ttf") format("truetype");
+    font-display: swap;
+}
+:is(
+    p, li, blockquote, strong, em,
+    h1, h2, h3, h4,
+    span:not(:has(*)),
+    div:not(:has(*))
+):not(
+    header *, nav *, aside *, footer *,
+    button *, svg *, pre *, code *,
+    [contenteditable="true"] *
+) {
+    font-family: "MansonFont", sans-serif !important;
+}
